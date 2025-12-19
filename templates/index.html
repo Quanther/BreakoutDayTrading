@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Scanner - Gainers & Momentum</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00d4ff;
+            font-size: 2em;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            background: #151932;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #00d4ff;
+            border-bottom: 2px solid #00d4ff;
+            padding-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: #1e2445;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 2px solid #00d4ff;
+        }
+
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #2a3150;
+        }
+
+        tr:hover {
+            background: #1a1f3a;
+        }
+
+        .positive {
+            color: #00ff88;
+            font-weight: 600;
+        }
+
+        .negative {
+            color: #ff4444;
+            font-weight: 600;
+        }
+
+        .fire-icon {
+            color: #ff6600;
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-block;
+            animation: flicker 1.5s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .news-tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .news-tooltip .tooltiptext {
+            visibility: hidden;
+            width: 300px;
+            background-color: #1e2445;
+            color: #fff;
+            text-align: left;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1000;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -150px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border: 1px solid #00d4ff;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .news-tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Color gradation based on criteria met */
+        .criteria-0 { background-color: rgba(30, 36, 69, 0.3); }
+        .criteria-1 { background-color: rgba(0, 100, 200, 0.2); }
+        .criteria-2 { background-color: rgba(0, 150, 200, 0.3); }
+        .criteria-3 { background-color: rgba(0, 200, 150, 0.4); }
+        .criteria-4 { background-color: rgba(0, 255, 136, 0.5); }
+        .criteria-5 { background-color: rgba(0, 255, 100, 0.6); }
+
+        .symbol-cell {
+            font-weight: 700;
+            font-size: 14px;
+            color: #00d4ff;
+        }
+
+        .price-cell {
+            font-weight: 600;
+        }
+
+        .volume-cell {
+            font-size: 12px;
+        }
+
+        .controls {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .control-group {
+            background: #1e2445;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .control-group label {
+            margin-right: 10px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .control-group select,
+        .control-group button {
+            padding: 5px 10px;
+            border-radius: 3px;
+            border: 1px solid #00d4ff;
+            background: #0a0e27;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .control-group button:hover {
+            background: #00d4ff;
+            color: #0a0e27;
+        }
+
+        .scrollable-table {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        /* Column visibility classes */
+        .col-basic { display: table-cell; }
+        .col-advanced { display: none; }
+        .col-detailed { display: none; }
+        
+        .view-advanced .col-advanced { display: table-cell; }
+        .view-detailed .col-advanced,
+        .view-detailed .col-detailed { display: table-cell; }
+
+        .update-time {
+            text-align: right;
+            color: #888;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-size: 16px;
+        }
+
+        .alert {
+            background: #ff6600;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: #1e2445;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 150px;
+            margin: 5px;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00d4ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📈 Stock Scanner Dashboard</h1>
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-label">Total Gainers</div>
+                <div class="stat-value" id="total-gainers">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Scanner Alerts</div>
+                <div class="stat-value" id="total-alerts">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Last Update</div>
+                <div class="stat-value" id="last-update" style="font-size: 14px;">--:--:--</div>
+            </div>
+        </div>
+
+        <!-- Gainer Section -->
+        <div class="section">
+            <div class="section-title">🔥 Top Gainers (10%+ Daily)</div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label>View:</label>
+                    <select id="gainer-view-mode" onchange="changeGainerView(this.value)">
+                        <option value="basic">Basic</option>
+                        <option value="advanced" selected>Advanced</option>
+                        <option value="detailed">Detailed</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <button onclick="updateGainers()">🔄 Refresh Now</button>
+                </div>
+            </div>
+
+            <div id="gainer-loading" class="loading">Loading gainers...</div>
+            <div class="scrollable-table">
+                <table id="gainer-table" style="display: none;" class="view-advanced">
+                    <thead>
+                        <tr>
+                            <th class="col-basic">Ticker</th>
+                            <th class="col-basic">News</th>
+                            <th class="col-basic">Delta (%)</th>
+                            <th class="col-advanced">1m Δ</th>
+                            <th class="col-advanced">3m Δ</th>
+                            <th class="col-basic">5m Δ</th>
+                            <th class="col-detailed">1m Δ%</th>
+                            <th class="col-detailed">3m Δ%</th>
+                            <th class="col-advanced">5m Δ%</th>
+                            <th class="col-basic">Price</th>
+                            <th class="col-advanced">Bid</th>
+                            <th class="col-advanced">Ask</th>
+                            <th class="col-detailed">Spread</th>
+                            <th class="col-basic">Float</th>
+                            <th class="col-basic">Vol</th>
+                            <th class="col-basic">AvgVol</th>
+                            <th class="col-basic">RelVol</th>
+                            <th class="col-advanced">1m Vol</th>
+                            <th class="col-advanced">3m Vol</th>
+                            <th class="col-advanced">5m Vol</th>
+                            <th class="col-detailed">1m Vol%</th>
+                            <th class="col-detailed">3m Vol%</th>
+                            <th class="col-detailed">5m Vol%</th>
+                            <th class="col-detailed">High</th>
+                            <th class="col-detailed">Low</th>
+                            <th class="col-detailed">Range%</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gainer-body">
+                    </tbody>
+                </table>
+            </div>
+            <div class="update-time" id="gainer-update"></div>
+        </div>
+
+        <!-- Scanner Section -->
+        <div class="section">
+            <div class="section-title">⚡ Momentum Scanner (5%+ in 5min)</div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label>View:</label>
+                    <select id="scanner-view-mode" onchange="changeScannerView(this.value)">
+                        <option value="basic">Basic</option>
+                        <option value="advanced" selected>Advanced</option>
+                        <option value="detailed">Detailed</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <button onclick="updateScanner()">🔄 Refresh Now</button>
+                </div>
+            </div>
+
+            <div id="scanner-alert" style="display: none;" class="alert">
+                🚨 New momentum detected!
+            </div>
+            <div id="scanner-loading" class="loading">Waiting for momentum signals...</div>
+            <div class="scanner-table" style="max-height: 600px; overflow-y: auto;">
+                <div class="scrollable-table">
+                    <table id="scanner-table" style="display: none;" class="view-advanced">
+                        <thead>
+                            <tr>
+                                <th class="col-basic">Time</th>
+                                <th class="col-basic">Ticker</th>
+                                <th class="col-basic">News</th>
+                                <th class="col-basic">Delta (%)</th>
+                                <th class="col-advanced">1m Δ</th>
+                                <th class="col-advanced">3m Δ</th>
+                                <th class="col-basic">5m Δ</th>
+                                <th class="col-detailed">1m Δ%</th>
+                                <th class="col-detailed">3m Δ%</th>
+                                <th class="col-advanced">5m Δ%</th>
+                                <th class="col-basic">Price</th>
+                                <th class="col-advanced">Bid</th>
+                                <th class="col-advanced">Ask</th>
+                                <th class="col-detailed">Spread</th>
+                                <th class="col-basic">Float</th>
+                                <th class="col-basic">Vol</th>
+                                <th class="col-basic">AvgVol</th>
+                                <th class="col-basic">RelVol</th>
+                                <th class="col-advanced">1m Vol</th>
+                                <th class="col-advanced">3m Vol</th>
+                                <th class="col-advanced">5m Vol</th>
+                                <th class="col-detailed">1m Vol%</th>
+                                <th class="col-detailed">3m Vol%</th>
+                                <th class="col-detailed">5m Vol%</th>
+                                <th class="col-detailed">High</th>
+                                <th class="col-detailed">Low</th>
+                                <th class="col-detailed">Range%</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scanner-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="update-time" id="scanner-update"></div>
+        </div>
+    </div>
+
+    <script>
+        let lastScannerCount = 0;
+
+        function formatNumber(num) {
+            if (num >= 1000000) {
+                return (num / 1000000).toFixed(2) + 'M';
+            } else if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'K';
+            }
+            return num.toLocaleString();
+        }
+
+        function formatTime(timestamp) {
+            if (!timestamp) return '--:--:--';
+            const date = new Date(timestamp);
+            return date.toLocaleTimeString();
+        }
+
+        function createNewsCell(hasNews, headline) {
+            if (hasNews && headline) {
+                return `<div class="news-tooltip">
+                    <span class="fire-icon">🔥</span>
+                    <span class="tooltiptext">${headline}</span>
+                </div>`;
+            }
+            return '';
+        }
+
+        function getCriteriaClass(criteriaMet) {
+            return `criteria-${criteriaMet}`;
+        }
+
+        function formatChangeCell(value) {
+            if (value === 0) return '<span style="color: #888">--</span>';
+            const color = value >= 0 ? 'positive' : 'negative';
+            const sign = value >= 0 ? '+' : '';
+            return `<span class="${color}">${sign}${value.toFixed(2)}%</span>`;
+        }
+
+        function changeGainerView(mode) {
+            const table = document.getElementById('gainer-table');
+            table.className = `view-${mode}`;
+        }
+
+        function changeScannerView(mode) {
+            const table = document.getElementById('scanner-table');
+            table.className = `view-${mode}`;
+        }
+
+        function updateGainers() {
+            fetch('/api/gainers')
+                .then(response => response.json())
+                .then(data => {
+                    const tbody = document.getElementById('gainer-body');
+                    const table = document.getElementById('gainer-table');
+                    const loading = document.getElementById('gainer-loading');
+                    
+                    if (data.length === 0) {
+                        loading.style.display = 'block';
+                        table.style.display = 'none';
+                        return;
+                    }
+
+                    loading.style.display = 'none';
+                    table.style.display = 'table';
+
+                    tbody.innerHTML = data.map(stock => `
+                        <tr class="${getCriteriaClass(stock.criteria_met)}">
+                            <td class="symbol-cell col-basic">${stock.symbol}</td>
+                            <td class="col-basic">${createNewsCell(stock.has_news, stock.news_headline)}</td>
+                            <td class="col-basic">${formatChangeCell(stock.delta)}</td>
+                            <td class="col-advanced">${formatChangeCell(stock.one_min_delta)}</td>
+                            <td class="col-advanced">${formatChangeCell(stock.three_min_delta)}</td>
+                            <td class="col-basic">${formatChangeCell(stock.five_min_delta)}</td>
+                            <td class="col-detailed">${stock.one_min_delta_pct.toFixed(1)}%</td>
+                            <td class="col-detailed">${stock.three_min_delta_pct.toFixed(1)}%</td>
+                            <td class="col-advanced">${stock.five_min_delta_pct.toFixed(1)}%</td>
+                            <td class="price-cell col-basic">${stock.price.toFixed(2)}</td>
+                            <td class="col-advanced">${stock.bid.toFixed(2)}</td>
+                            <td class="col-advanced">${stock.ask.toFixed(2)}</td>
+                            <td class="col-detailed">${stock.spread.toFixed(4)} (${stock.spread_pct.toFixed(2)}%)</td>
+                            <td class="volume-cell col-basic">${formatNumber(stock.float)}</td>
+                            <td class="volume-cell col-basic">${formatNumber(stock.volume)}</td>
+                            <td class="volume-cell col-basic">${formatNumber(stock.avg_volume)}</td>
+                            <td class="positive col-basic">${stock.rel_volume.toFixed(2)}x</td>
+                            <td class="volume-cell col-advanced">${formatNumber(stock.one_min_volume)}</td>
+                            <td class="volume-cell col-advanced">${formatNumber(stock.three_min_volume)}</td>
+                            <td class="volume-cell col-advanced">${formatNumber(stock.five_min_volume)}</td>
+                            <td class="col-detailed">${stock.one_min_vol_pct.toFixed(1)}%</td>
+                            <td class="col-detailed">${stock.three_min_vol_pct.toFixed(1)}%</td>
+                            <td class="col-detailed">${stock.five_min_volume_pct.toFixed(1)}%</td>
+                            <td class="col-detailed">${stock.high.toFixed(2)}</td>
+                            <td class="col-detailed">${stock.low.toFixed(2)}</td>
+                            <td class="col-detailed">${stock.day_range_pct.toFixed(2)}%</td>
+                        </tr>
+                    `).join('');
+
+                    document.getElementById('total-gainers').textContent = data.length;
+                    document.getElementById('gainer-update').textContent = 
+                        `Last updated: ${new Date().toLocaleTimeString()}`;
+                })
+                .catch(error => console.error('Error fetching gainers:', error));
+        }
+
+        function updateScanner() {
+            fetch('/api/scanner')
+                .then(response => response.json())
+                .then(data => {
+                    const tbody = document.getElementById('scanner-body');
+                    const table = document.getElementById('scanner-table');
+                    const loading = document.getElementById('scanner-loading');
+                    const alert = document.getElementById('scanner-alert');
+                    
+                    if (data.length === 0) {
+                        loading.style.display = 'block';
+                        table.style.display = 'none';
+                        return;
+                    }
+
+                    loading.style.display = 'none';
+                    table.style.display = 'table';
+
+                    // Show alert if new data
+                    if (data.length > lastScannerCount) {
+                        alert.style.display = 'block';
+                        setTimeout(() => {
+                            alert.style.display = 'none';
+                        }, 3000);
+                        
+                        // Play sound if available
+                        try {
+                            const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIGGS56eeWTQwOUKfj8LZjHAY4kdfy');
+                            audio.play();
+                        } catch (e) {}
+                    }
+                    lastScannerCount = data.length;
+
+                    tbody.innerHTML = data.map(stock => `
+                        <tr class="${getCriteriaClass(stock.criteria_met)}">
+                            <td class="col-basic">${formatTime(stock.time)}</td>
+                            <td class="symbol-cell col-basic">${stock.symbol}</td>
+                            <td class="col-basic">${createNewsCell(stock.has_news, stock.news_headline)}</td>
+                            <td class="col-basic">${formatChangeCell(stock.delta)}</td>
+                            <td class="col-advanced">${formatChangeCell(stock.one_min_delta)}</td>
+                            <td class="col-advanced">${formatChangeCell(stock.three_min_delta)}</td>
+                            <td class="col-basic">${formatChangeCell(stock.five_min_delta)}</td>
+                            <td class="col-detailed">${stock.one_min_delta_pct.toFixed(1)}%</td>
+                            <td class="col-detailed">${stock.three_min_delta_pct.toFixed(1)}%</td>
+                            <td class="col-advanced">${stock.five_min_delta_pct.toFixed(1)}%</td>
+                            <td class="price-cell col-basic">${stock.price.toFixed(2)}</td>
+                            <td class="col-advanced">${stock.bid.toFixed(2)}</td>
+                            <td class="col-advanced">${stock.ask.toFixed(2)}</td>
+                            <td class="col-detailed">${stock.spread.toFixed(4)} (${stock.spread_pct.toFixed(2)}%)</td>
+                            <td class="volume-cell col-basic">${formatNumber(stock.float)}</td>
+                            <td class="volume-cell col-basic">${formatNumber(stock.volume)}</td>
+                            <td class="volume-cell col-basic">${formatNumber(stock.avg_volume)}</td>
+                            <td class="positive col-basic">${stock.rel_volume.toFixed(2)}x</td>
+                            <td class="volume-cell col-advanced">${formatNumber(stock.one_min_volume)}</td>
+                            <td class="volume-cell col-advanced">${formatNumber(stock.three_min_volume)}</td>
+                            <td class="volume-cell col-advanced">${formatNumber(stock.five_min_volume)}</td>
+                            <td class="col-detailed">${stock.one_min_vol_pct.toFixed(1)}%</td>
+                            <td class="col-detailed">${stock.three_min_vol_pct.toFixed(1)}%</td>
+                            <td class="col-detailed">${stock.five_min_volume_pct.toFixed(1)}%</td>
+                            <td class="col-detailed">${stock.high.toFixed(2)}</td>
+                            <td class="col-detailed">${stock.low.toFixed(2)}</td>
+                            <td class="col-detailed">${stock.day_range_pct.toFixed(2)}%</td>
+                        </tr>
+                    `).join('');
+
+                    document.getElementById('total-alerts').textContent = data.length;
+                    document.getElementById('scanner-update').textContent = 
+                        `Last updated: ${new Date().toLocaleTimeString()}`;
+                })
+                .catch(error => console.error('Error fetching scanner:', error));
+        }
+
+        function updateLastUpdate() {
+            document.getElementById('last-update').textContent = 
+                new Date().toLocaleTimeString();
+        }
+
+        // Initial load
+        updateGainers();
+        updateScanner();
+        updateLastUpdate();
+
+        // Auto-refresh
+        setInterval(updateGainers, 5000);  // Update gainers every 5 seconds
+        setInterval(updateScanner, 2000);  // Update scanner every 2 seconds
+        setInterval(updateLastUpdate, 1000);  // Update clock every second
+    </script>
+</body>
+</html>

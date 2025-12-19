@@ -1,0 +1,98 @@
+2025-10-13 15:16:35,631 - INFO - Starting trading system...
+2025-10-13 15:16:35,632 - INFO - Connecting to IBKR at 127.0.0.1:4002
+2025-10-13 15:16:38,662 - ERROR - Make sure TWS is running and API is enabled
+2025-10-13 15:16:38,662 - INFO - could not connect
+2025-10-13 15:16:38,663 - INFO - disconnecting
+2025-10-13 15:16:38,663 - INFO - ANSWER connectionClosed {}
+2025-10-13 15:16:39,665 - INFO - Waiting for connection... 1s
+2025-10-13 15:16:40,666 - INFO - Waiting for connection... 2s
+2025-10-13 15:16:41,667 - INFO - Waiting for connection... 3s
+2025-10-13 15:16:42,668 - INFO - Waiting for connection... 4s
+2025-10-13 15:16:43,671 - INFO - Waiting for connection... 5s
+2025-10-13 15:16:44,673 - INFO - Waiting for connection... 6s
+2025-10-13 15:16:45,684 - INFO - Waiting for connection... 7s
+2025-10-13 15:16:46,685 - INFO - Waiting for connection... 8s
+2025-10-13 15:16:47,686 - INFO - Waiting for connection... 9s
+2025-10-13 15:16:48,686 - INFO - Waiting for connection... 10s
+2025-10-13 15:16:48,689 - ERROR - Failed to connect scanner to IBKR
+2025-10-13 16:35:29,463 - INFO - Starting trading system...
+2025-10-13 16:35:29,464 - INFO - Connecting to IBKR at 127.0.0.1:4002
+2025-10-13 16:35:32,511 - ERROR - Make sure TWS is running and API is enabled
+2025-10-13 16:35:32,511 - INFO - could not connect
+2025-10-13 16:35:32,511 - INFO - disconnecting
+2025-10-13 16:35:32,512 - INFO - ANSWER connectionClosed {}
+2025-10-13 16:35:33,515 - INFO - Waiting for connection... 1s
+2025-10-13 16:35:34,517 - INFO - Waiting for connection... 2s
+2025-10-13 16:35:35,519 - INFO - Waiting for connection... 3s
+2025-10-13 16:35:36,521 - INFO - Waiting for connection... 4s
+2025-10-13 16:35:37,522 - INFO - Waiting for connection... 5s
+2025-10-13 16:35:38,522 - INFO - Waiting for connection... 6s
+2025-10-13 16:35:39,523 - INFO - Waiting for connection... 7s
+2025-10-13 16:35:40,524 - INFO - Waiting for connection... 8s
+2025-10-13 16:35:41,525 - INFO - Waiting for connection... 9s
+2025-10-13 16:35:42,526 - INFO - Waiting for connection... 10s
+2025-10-13 16:35:42,528 - ERROR - Failed to connect scanner to IBKR
+2025-10-13 16:35:59,037 - INFO - Starting trading system...
+2025-10-13 16:35:59,038 - INFO - Connecting to IBKR at 127.0.0.1:4001
+2025-10-13 16:35:59,145 - INFO - sent startApi
+2025-10-13 16:35:59,145 - INFO - REQUEST startApi {}
+2025-10-13 16:35:59,145 - INFO - SENDING startApi b'\x00\x00\x00\x0871\x002\x001\x00\x00'
+2025-10-13 16:35:59,146 - INFO - ANSWER connectAck {}
+2025-10-13 16:35:59,191 - INFO - ANSWER managedAccounts {'accountsList': 'U18584062,U18609814,'}
+2025-10-13 16:35:59,195 - INFO - Connection ready! Next order ID: 1
+2025-10-13 16:35:59,206 - ERROR - Error 2104: Market data farm connection is OK:usfarm
+2025-10-13 16:35:59,207 - ERROR - Error 2107: HMDS data farm connection is inactive but should be available upon demand.ushmds
+2025-10-13 16:35:59,208 - ERROR - Error 2158: Sec-def data farm connection is OK:secdefnj
+2025-10-13 16:36:00,148 - INFO - Waiting for connection... 1s
+2025-10-13 16:36:00,158 - INFO - sent startApi
+2025-10-13 16:36:00,159 - INFO - REQUEST startApi {}
+2025-10-13 16:36:00,159 - INFO - SENDING startApi b'\x00\x00\x00\x0871\x002\x002\x00\x00'
+2025-10-13 16:36:00,160 - INFO - ANSWER connectAck {}
+2025-10-13 16:36:00,163 - INFO - ANSWER managedAccounts {'accountsList': 'U18584062,U18609814,'}
+2025-10-13 16:36:00,163 - INFO - ANSWER error {'reqId': -1, 'errorCode': 2104, 'errorString': 'Market data farm connection is OK:usfarm'}
+2025-10-13 16:36:00,164 - ERROR - ERROR -1 2104 Market data farm connection is OK:usfarm
+2025-10-13 16:36:00,164 - INFO - ANSWER error {'reqId': -1, 'errorCode': 2107, 'errorString': 'HMDS data farm connection is inactive but should be available upon demand.ushmds'}
+2025-10-13 16:36:00,165 - ERROR - ERROR -1 2107 HMDS data farm connection is inactive but should be available upon demand.ushmds
+2025-10-13 16:36:00,165 - INFO - ANSWER error {'reqId': -1, 'errorCode': 2158, 'errorString': 'Sec-def data farm connection is OK:secdefnj'}
+2025-10-13 16:36:00,166 - ERROR - ERROR -1 2158 Sec-def data farm connection is OK:secdefnj
+2025-10-13 16:36:02,162 - INFO - Connected to IBKR successfully
+2025-10-13 16:36:02,164 - INFO - Web dashboard started at http://localhost:8000
+2025-10-13 16:36:37,506 - INFO - Received shutdown signal
+2025-10-13 16:36:37,506 - INFO - Stopping trading system...
+2025-10-13 16:36:37,506 - INFO - disconnecting
+2025-10-13 16:36:37,507 - INFO - ANSWER connectionClosed {}
+2025-10-13 16:36:37,507 - INFO - disconnecting
+2025-10-13 16:36:37,508 - INFO - ANSWER connectionClosed {}
+2025-10-13 16:36:37,509 - INFO - Trading system stopped
+2025-10-13 16:36:44,742 - INFO - Starting trading system...
+2025-10-13 16:36:44,742 - INFO - Connecting to IBKR at 127.0.0.1:4001
+2025-10-13 16:36:44,747 - INFO - sent startApi
+2025-10-13 16:36:44,748 - INFO - REQUEST startApi {}
+2025-10-13 16:36:44,748 - INFO - SENDING startApi b'\x00\x00\x00\x0871\x002\x001\x00\x00'
+2025-10-13 16:36:44,748 - INFO - ANSWER connectAck {}
+2025-10-13 16:36:44,750 - INFO - ANSWER managedAccounts {'accountsList': 'U18584062,U18609814,'}
+2025-10-13 16:36:44,751 - INFO - Connection ready! Next order ID: 1
+2025-10-13 16:36:44,752 - ERROR - Error 2104: Market data farm connection is OK:usfarm
+2025-10-13 16:36:44,752 - ERROR - Error 2107: HMDS data farm connection is inactive but should be available upon demand.ushmds
+2025-10-13 16:36:44,752 - ERROR - Error 2158: Sec-def data farm connection is OK:secdefnj
+2025-10-13 16:36:45,751 - INFO - Waiting for connection... 1s
+2025-10-13 16:36:45,765 - INFO - sent startApi
+2025-10-13 16:36:45,766 - INFO - REQUEST startApi {}
+2025-10-13 16:36:45,766 - INFO - SENDING startApi b'\x00\x00\x00\x0871\x002\x002\x00\x00'
+2025-10-13 16:36:45,767 - INFO - ANSWER connectAck {}
+2025-10-13 16:36:45,770 - INFO - ANSWER managedAccounts {'accountsList': 'U18584062,U18609814,'}
+2025-10-13 16:36:45,770 - INFO - ANSWER error {'reqId': -1, 'errorCode': 2104, 'errorString': 'Market data farm connection is OK:usfarm'}
+2025-10-13 16:36:45,771 - ERROR - ERROR -1 2104 Market data farm connection is OK:usfarm
+2025-10-13 16:36:45,772 - INFO - ANSWER error {'reqId': -1, 'errorCode': 2107, 'errorString': 'HMDS data farm connection is inactive but should be available upon demand.ushmds'}
+2025-10-13 16:36:45,773 - ERROR - ERROR -1 2107 HMDS data farm connection is inactive but should be available upon demand.ushmds
+2025-10-13 16:36:45,773 - INFO - ANSWER error {'reqId': -1, 'errorCode': 2158, 'errorString': 'Sec-def data farm connection is OK:secdefnj'}
+2025-10-13 16:36:45,773 - ERROR - ERROR -1 2158 Sec-def data farm connection is OK:secdefnj
+2025-10-13 16:36:47,770 - INFO - Connected to IBKR successfully
+2025-10-13 16:36:47,775 - INFO - Web dashboard started at http://localhost:8000
+2025-10-13 16:38:36,485 - INFO - Received shutdown signal
+2025-10-13 16:38:36,485 - INFO - Stopping trading system...
+2025-10-13 16:38:36,486 - INFO - disconnecting
+2025-10-13 16:38:36,487 - INFO - ANSWER connectionClosed {}
+2025-10-13 16:38:36,488 - INFO - disconnecting
+2025-10-13 16:38:36,489 - INFO - ANSWER connectionClosed {}
+2025-10-13 16:38:36,490 - INFO - Trading system stopped

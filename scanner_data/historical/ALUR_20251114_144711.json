@@ -1,0 +1,17 @@
+{
+  "symbol": "ALUR",
+  "trigger_time": "2025-11-14T14:37:09.676296",
+  "trigger_price": 1.5318,
+  "trigger_5min_change": 5.641379310344834,
+  "trigger_daily_change": 15.150375939849624,
+  "ohlcv": [],
+  "level2": {},
+  "time_and_sales": [
+    {
+      "time": "2025-11-14T14:34:58",
+      "price": 1.5492,
+      "size": 10,
+      "exchange": "FINRA"
+    }
+  ]
+}

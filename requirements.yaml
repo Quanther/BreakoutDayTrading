@@ -1,0 +1,26 @@
+# requirements.yml - Conda Environment Configuration
+name: trader_env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  # Core Python
+  - python=3.9
+  
+  # Essential packages only
+  - pandas
+  - numpy
+  - requests
+  - matplotlib
+  
+  # Pip packages
+  - pip
+  - pip:
+    - ibapi==9.81.1.post1
+    - fastapi
+    - uvicorn
+    - plotly
+    - streamlit
+    - python-multipart
+    - python-dotenv
+    - pydantic
